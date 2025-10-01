@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIMUNA KARTUL — Värske kartul otse talust</title>
+  <meta name="description" content="Simuna Kartul — kodumaine kartul, kasvatatud Eesti viljakal pinnasel. Telli päring, toetad kohalikku põllumajandust." />
+  <link rel="icon" href="SIMUNA KARTUL.png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+    :root { --brand-2:#FFD700; --border:#333; --text:#fff; --headerH:88px; --active:#000; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; } /* smooth scroll */
+    body { margin:0; font-family:'Montserrat',sans-serif; color:var(--text); line-height:1.7; padding-top: var(--headerH); }
+    /* Background */
+    body::before { content:""; position:fixed; inset:0; z-index:-2;
+      background:url('KARTULSIMUNAST.png') center/cover no-repeat fixed; }
+    body::after { content:""; position:fixed; inset:0; z-index:-1;
+      background:radial-gradient(1200px 800px at 50% 15%, rgba(0,0,0,.45), rgba(0,0,0,.82)); }
+    /* Header + nav */
+    header { position:fixed; top:0; left:0; right:0; z-index:1000; padding:10px 16px;
+      background:rgba(0,0,0,.80); backdrop-filter: blur(6px); border-bottom:1px solid rgba(255,255,255,.08); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; min-width:0; }
+    .brand img { height:60px; width:60px; border-radius:50%; object-fit:cover; border:2px solid #000; box-shadow:0 0 0 3px #FFD700; }
+    .brand span { font-size:22px; color:var(--brand-2); text-shadow:2px 2px 0 #000; font-family:'Alfa Slab One',serif; white-space:nowrap; }
+    nav { position:relative; }
+    nav ul { list-style:none; display:flex; gap:16px; margin:0; padding:0; align-items:center; }
+    nav a { color:#fff; text-decoration:none; font-weight:600; padding:8px 10px; border-radius:8px; }
+    nav a:hover { color:#000; background:var(--brand-2); }
+    nav a.active { color:var(--active); background:var(--brand-2); } /* active highlight */
+    .menu-btn { display:none; background:transparent; border:1px solid rgba(255,255,255,.4); color:#fff; padding:10px 14px; border-radius:10px; font-weight:700; }
+    /* Layout */
+    main { width:min(1000px,90%); margin:auto; }
+    section { padding:56px 0; scroll-margin-top: calc(var(--headerH) + 12px); }
+    h1,h2 { color:var(--brand-2); text-shadow:2px 2px 0 #000; font-family:'Alfa Slab One',serif; }
+    .hero { text-align:center; }
+    .hero img { height:160px; width:160px; border-radius:50%; object-fit:cover; border:2px solid #000; box-shadow:0 0 0 4px #FFD700; margin:20px auto; display:block; }
+    .card { background:rgba(0,0,0,.62); padding:20px; border-radius:12px; backdrop-filter:blur(6px); }
+    /* Form */
+    form input, form textarea { width:100%; padding:10px; margin:6px 0; border-radius:8px; border:1px solid var(--border); background:#222; color:#fff; font-family:'Montserrat',sans-serif; }
+    form button, .btn-primary { padding:12px 20px; background:var(--brand-2); border:none; border-radius:8px; font-weight:bold; cursor:pointer; font-family:'Montserrat',sans-serif; color:#000; text-decoration:none; display:inline-block; }
+    .btn-primary:hover { filter: brightness(0.95); }
+    /* Contacts */
+    .contact-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:20px; }
+    .contact-card { background:rgba(0,0,0,.65); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.3); }
+    .contact-card .photo { display:inline-block; }
+    .contact-card img { width:80px; height:80px; border-radius:50%; object-fit:cover; border:2px solid var(--brand-2); margin-bottom:10px; }
+    .contact-card a.name { display:block; font-weight:600; font-size:18px; color:#fff; text-decoration:none; margin-bottom:8px; }
+    .contact-card a.tel { display:inline-block; padding:8px 12px; background:var(--brand-2); color:#000; border-radius:8px; font-weight:bold; text-decoration:none; }
+    /* Socials */
+    .social-links { display:flex; flex-direction:column; align-items:flex-start; }
+    .row-link { display:inline-flex; align-items:center; gap:10px; margin-bottom:14px; text-decoration:none; color:#fff; }
+    .row-link:hover { text-decoration:underline; }
+    .row-link svg { width:28px; height:28px; flex:0 0 28px; }
+    /* Footer */
+    footer { text-align:center; padding:20px; background:rgba(0,0,0,.6); font-size:14px; }
+    /* Mobile robust menu */
+    @media (max-width: 860px) {
+      .menu-btn { display:inline-block; }
+      nav ul {
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+        background: rgba(0,0,0,.98);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 12px;
+        z-index: 2000;
+        min-width: 210px;
+      }
+      body.nav-open nav ul { display: flex; } /* use body class to open */
+      body.nav-open { overflow: hidden; }     /* lock scroll when menu open */
+    }
+  .name-with-flags { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
+.name-with-flags .flag { width:20px; height:14px; border-radius:2px; object-fit:cover; vertical-align:middle; }
+  
+.lang-switch { display:flex; gap:6px; margin-left:10px; }
+.lang-switch button { background:#111; border:1px solid #444; border-radius:6px; padding:2px 4px; cursor:pointer; }
+.lang-switch button.active { background:#FFD700; }
+.lang-switch img { width:20px; height:14px; border-radius:2px; object-fit:cover; }
+.name-with-flags { display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; }
+.name-with-flags .flag { width:20px; height:14px; border-radius:2px; object-fit:cover; vertical-align:middle; }
+
+  
+/* --- Hamburger menu --- */
+.menu-btn{display:none; align-items:center; gap:8px; background:#111; color:#fff; border:1px solid rgba(255,255,255,.35);
+  padding:8px 12px; border-radius:10px; font-weight:700; cursor:pointer;}
+@media (max-width: 860px){
+  .menu-btn{display:inline-flex;}
+  header nav ul{
+    position:absolute; right:20px; top:calc(100% + 8px);
+    display:none; flex-direction:column; gap:8px; padding:12px;
+    background:rgba(0,0,0,.96); border:1px solid rgba(255,255,255,.12); border-radius:12px; z-index:1200; min-width:220px;
+  }
+  body.nav-open header nav ul{display:flex;}
+}
+
+  
+/* --- Fixed mobile menu CSS --- */
+@media (max-width: 860px) {
+  .menu-btn { display:inline-block; }
+
+  header nav ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(0,0,0,.98);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    z-index: 2000;
+    min-width: 210px;
+    display: none;
+  }
+
+  body.nav-open header nav ul {
+    display: flex;
+  }
+}
+
+
+.contact-flags img.flag-icon { width:20px; height:14px; object-fit:cover; border-radius:2px; margin-left:4px; vertical-align:middle; }
+/* Hide mobile nav entirely */
+@media (max-width: 860px) {
+  .menu-btn, header nav { display:none !important; }
+}
+
+
+/* Force flags to be rectangular, same as header */
+.flag-icon, .flag {
+  width:20px;
+  height:14px;
+  object-fit:cover;
+  border-radius:0 !important;
+  clip-path:none !important;
+}
+
+
+.name-flags { display:flex; justify-content:center; gap:6px; margin:4px 0; }
+.name-flags .flag-icon { width:20px; height:14px; object-fit:cover; border-radius:0 !important; clip-path:none !important; }
+
+
+    /* Varieties section */
+    #sordid { padding: 60px 20px; text-align: center; }
+    .varieties-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 20px; }
+    .variety-card { background: rgba(0,0,0,.62); padding: 0 0 16px 0; border-radius: 12px; box-shadow:0 2px 6px rgba(0,0,0,.25); text-align: left; overflow:hidden; }
+    .variety-card img.variety-img { width:100%; height:200px; object-fit:cover; display:block; }
+    .variety-card h3 { margin:12px 12px 8px 12px; font-size:1.2em; color: var(--brand-2, #ffd166); }
+    .variety-card p { margin:0 12px; font-size: 0.95em; color:#fff; }
+    
+</style>
+</head>
+<body>
+  <header id="siteHeader">
+    <div class="nav">
+      <div class="brand">
+        <img src="SIMUNA KARTUL.png" alt="Logo" />
+        <span>SIMUNA KARTUL</span>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Ava menüü" aria-expanded="false">☰ Menüü</button>
+      <nav>
+        <ul id="mainNav">
+          <li><a href="#home">Avaleht</a></li>
+          <li><a href="#meist">Meist</a></li>
+          <li><a href="#paring">Päring</a></li>
+          <li><a href="#asukoht">Asukoht</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="#socials">Jälgi</a></li>
+        </ul>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" data-lang="et" class="active"><img src="https://flagcdn.com/w20/ee.png" alt="ET"/></button>
+        <button type="button" data-lang="ru"><img src="https://flagcdn.com/w20/ru.png" alt="RU"/></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>SIMUNA KARTUL</h1>
+      <img src="SIMUNA KARTUL.png" alt="Simuna Kartul logo" />
+      <p>Kasvatatud uhkusega Eesti viljakal pinnasel. Telli päring, küsi hinda ja toetad kohalikku põllumajandust.</p>
+      <p><a class="btn-primary" href="#paring">Saada päring</a></p>
+    </section>
+
+    <section id="meist">
+      <h2>Meist</h2>
+      <div class="card">
+        <p><strong>Kaspar ja Gustav</strong> vastutavad kvaliteetse toodangu eest, jätkates põlvkondade pikkust traditsiooni kartulikasvatuses. Selle tarbeks sai loodud uus bränd – <strong>Simuna Kartul</strong>. Nende töö põhineb aususel ja järjepidevusel, et iga kartul jõuaks tarbijani värske, tervislik ja ehtsast Eesti mullast tulnuna.</p>
+        <p><strong>Simuna Kartul</strong> sündis lihtsast soovist — tuua otse põllult lauale puhas ja ehe saak. Meie kartul saab jõudu Eesti viljakast pinnasest ja ilmastikust, mis annavad igale saagile oma erilise maitse ja kvaliteedi.</p>
+        <p>Valides Simuna Kartuli, toetad Eesti põllumehi ja kohalikku elu. Meie töö aluseks on <strong>järjepidev töö</strong>, <strong>aastate pikkune kogemus</strong> ja <strong>hoolikas kasvatamine</strong>.</p>
+        <p>Meie missioon on jagada ehtsat Eesti kartuli maitset nii kodudes kui ka kaugemal, hoides sidet põllumehe ja tarbija vahel tugevana ning elusana.</p>
+      </div>
+    </section>
+
+    <section id="paring">
+      <h2>Päringu vorm</h2>
+      <form class="card" action="https://formspree.io/f/xeorqoww" method="POST">
+        <label for="name">Nimi</label>
+        <input id="name" name="name" required />
+        <label for="email">E-post</label>
+        <input id="email" name="email" type="email" required />
+        <label for="phone">Telefon</label>
+        <input id="phone" name="phone" type="tel" />
+        <label for="quantity">Kogus (1 võrk on 30kg)</label>
+        <input id="quantity" name="quantity" />
+        <label for="address">Tarne aadress</label>
+        <input id="address" name="address" required />
+        <label for="message">Sõnum / päringu sisu</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+        <button type="submit" class="btn-primary">Saada päring</button>
+      </form>
+      <p style="font-size:14px; opacity:.8; margin-top:8px;">Vormi esitamisel nõustud, et võtame sinuga ühendust päringu täpsustamiseks.</p>
+    </section>
+
+    
+    <section id="sordid">
+      <h2 data-i18n="varieties.title">Meie sordid</h2>
+      <div class="varieties-grid">
+        <div class="variety-card">
+          <img src="images/redlady.jpg" class="variety-img" data-i18n-alt="varieties.alt.redlady" alt="Red Lady kartul">
+          <h3 data-i18n="varieties.redlady.name">Red Lady</h3>
+          <p data-i18n="varieties.redlady.desc">Varajane sort. Punane koor, kollane viljaliha. Vähejahune, hoiab keetes kuju. Sobib keetmiseks ja praadimiseks.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/lea.jpg" class="variety-img" data-i18n-alt="varieties.alt.lea" alt="Lea kartul">
+          <h3 data-i18n="varieties.lea.name">Lea</h3>
+          <p data-i18n="varieties.lea.desc">Väga varajane sort. Kollane koor ja viljaliha. Vähejahune, sobib värskelt tarbimiseks ja suviseks kasutamiseks. Säilivus lühike.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/lilly.jpg" class="variety-img" data-i18n-alt="varieties.alt.lilly" alt="Lilly kartul">
+          <h3 data-i18n="varieties.lilly.name">Lilly</h3>
+          <p data-i18n="varieties.lilly.desc">Keskvarajane sort. Kollane koor, sügavalt kollane viljaliha. Jahusem, keetes kuiv ja maitsekas. Sobib püreeks, ahju ja klassikalisteks toitudeks.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/dior.jpg" class="variety-img" data-i18n-alt="varieties.alt.dior" alt="Dior kartul">
+          <h3 data-i18n="varieties.dior.name">Dior</h3>
+          <p data-i18n="varieties.dior.desc">Varajane sort. Kollane koor ja viljaliha. Vähejahune, mugulad ühtlased. Sobib keetmiseks ja salatitesse, säilib hästi.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/gala.jpg" class="variety-img" data-i18n-alt="varieties.alt.gala" alt="Gala kartul">
+          <h3 data-i18n="varieties.gala.name">Gala</h3>
+          <p data-i18n="varieties.gala.desc">Keskvarajane sort. Kollane koor ja viljaliha. Vähejahune, universaalne kasutusala: keetmine, praadimine, salatid. Säilib korralikult.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/soraya.jpg" class="variety-img" data-i18n-alt="varieties.alt.soraya" alt="Soraya kartul">
+          <h3 data-i18n="varieties.soraya.name">Soraya</h3>
+          <p data-i18n="varieties.soraya.desc">Keskvarajane sort. Punane koor, kollane viljaliha. Vähejahune, sobib nii värskelt tarvitamiseks kui säilitamiseks.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/laura.jpg" class="variety-img" data-i18n-alt="varieties.alt.laura" alt="Laura kartul">
+          <h3 data-i18n="varieties.laura.name">Laura</h3>
+          <p data-i18n="varieties.laura.desc">Keskvarajane sort. Punane koor, kuldkollane viljaliha. Vähejahune, hoiab kuju. Sobib eriti hästi ahju, friikateks ja salatitesse.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/colomba.jpg" class="variety-img" data-i18n-alt="varieties.alt.colomba" alt="Colomba kartul">
+          <h3 data-i18n="varieties.colomba.name">Colomba</h3>
+          <p data-i18n="varieties.colomba.desc">Varajane sort. Kollane koor ja viljaliha. Vähejahune, ühtlased mugulad. Sobib keetmiseks ja värske kartulina, säilivus pigem lühike.</p>
+        </div>
+        <div class="variety-card">
+          <img src="images/melody.jpg" class="variety-img" data-i18n-alt="varieties.alt.melody" alt="Melody kartul">
+          <h3 data-i18n="varieties.melody.name">Melody</h3>
+          <p data-i18n="varieties.melody.desc">Hiline sort. Kollane koor ja viljaliha. Keskmise jahususega, hea maitsega. Väga sobiv säilitamiseks, universaalne kasutuses.</p>
+        </div>
+      </div>
+    </section>
+<section id="asukoht">
+      <h2>Kuidas meid leida</h2>
+      <div class="card" style="text-align:center;">
+        <img src="IMG_8079 2.jpeg" alt="Simuna Kartuli ladu" style="max-width:100%; border-radius:12px;"/>
+        <p style="margin-top:15px;">
+          <a href="https://maps.app.goo.gl/3tzWyeh2FuXJaQaq7" target="_blank" class="btn-primary">Vaata Google Mapsis</a>
+        </p>
+      </div>
+    </section>
+
+    
+    <section id="kontakt">
+      <h2 data-i18n="contact.title">Kontakt</h2>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <a href="https://www.facebook.com/gustav.poldmaa" target="_blank" class="photo">
+            <img src="Gustav.jpg" alt="Gustav Põldmaa" />
+          </a>
+          <div class="name-with-flags">
+            <a href="https://www.facebook.com/gustav.poldmaa" target="_blank" class="name">Gustav Põldmaa</a>
+<div class="name-flags"><img src="https://flagcdn.com/w20/ee.png" class="flag-icon" alt="EE"> <img src="https://flagcdn.com/w20/ru.png" class="flag-icon" alt="RU"></div>
+            
+          </div>
+          <a href="tel:+3725023148" class="tel">+372 502 3148</a> 
+        </div>
+        <div class="contact-card">
+          <a href="https://www.facebook.com/kapa14" target="_blank" class="photo">
+            <img src="Kaspar.jpg" alt="Kaspar Põldmaa" />
+          </a>
+          <div class="name-with-flags">
+            <a href="https://www.facebook.com/kapa14" target="_blank" class="name">Kaspar Põldmaa</a>
+<div class="name-flags"><img src="https://flagcdn.com/w20/ee.png" class="flag-icon" alt="EE"> <img src="https://flagcdn.com/w20/gb.png" class="flag-icon" alt="UK"></div>
+            
+          </div>
+          <a href="tel:+37258229817" class="tel">+372 5822 9817</a> 
+        </div>
+      </div>
+    </section>
+
+
+    <section id="socials">
+      <h2>Jälgi meie tegevusi</h2>
+      <div class="card social-links">
+        <a class="row-link" href="https://www.instagram.com/simunakartul/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" ry="5" fill="none" stroke="#E4405F" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="#E4405F" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.5" fill="#E4405F"/>
+          </svg>
+          <span>@Simuna Kartul</span>
+        </a>
+        <a class="row-link" href="https://www.facebook.com/profile.php?id=61580486257486" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#1877F2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.406.593 24 1.325 24h11.49v-9.294H9.691v-3.62h3.124V8.413c0-3.1 1.894-4.788 4.66-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.715-1.796 1.765v2.317h3.59l-.467 3.62h-3.123V24h6.127C23.406 24 24 23.406 24 22.676V1.325C24 .593 23.406 0 22.675 0z"/>
+          </svg>
+          <span>@Simuna Kartul</span>
+        </a>
+        <a class="row-link" href="https://www.tiktok.com/@simunakartul" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16.5 3c.6 1.9 2.2 3.4 4.1 3.8v3.2c-1.6-.1-3.2-.6-4.6-1.5v6.8c0 3.8-3.1 6.9-6.9 6.9S2.2 19.1 2.2 15.3 5.3 8.4 9.1 8.4c.4 0 .9 0 1.3.1v3.4c-.4-.1-.8-.1-1.2-.1-2 0-3.6 1.6-3.6 3.6s1.6 3.6 3.6 3.6 3.6-1.6 3.6-3.6V3h3.2z"/>
+          </svg>
+          <span>@simunakartul</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> SIMUNA KARTUL. Kõik õigused kaitstud.
+  </footer>
+  <script>
+
+
+
+    // Fix header offset variable
+    function setHeaderHeight() {
+      const h = document.getElementById('siteHeader').offsetHeight;
+      document.documentElement.style.setProperty('--headerH', h + 'px');
+    }
+    window.addEventListener('load', setHeaderHeight);
+    window.addEventListener('resize', setHeaderHeight);
+
+    // Mobile menu toggle (robust)
+    const menuBtn = document.getElementById('menuBtn');
+    const body = document.body;
+    menuBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const open = body.classList.toggle('nav-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Close menu when clicking a nav link
+    document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        body.classList.remove('nav-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Active link highlighting
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    const mapIdToLink = {};
+    navLinks.forEach(a => { mapIdToLink[a.getAttribute('href').slice(1)] = a; });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const link = mapIdToLink[id];
+        if (!link) return;
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0.01 });
+    sections.forEach(sec => observer.observe(sec));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    (function(){
+      const $ = s => document.querySelector(s);
+      const $$ = s => document.querySelectorAll(s);
+      const t = {
+        et: {
+          menu: 'Menüü',
+          nav: { home:'Avaleht', about:'Meist', order:'Päring', location:'Asukoht', contact:'Kontakt', follow:'Jälgi' },
+          heroLead: 'Kasvatatud uhkusega Eesti viljakal pinnasel. Telli päring, küsi hinda ja toetad kohalikku põllumajandust.',
+          heroCta: 'Saada päring',
+          aboutTitle: 'Meist',
+          about: [
+            '<strong>Kaspar ja Gustav</strong> vastutavad kvaliteetse toodangu eest, jätkates põlvkondade pikkust traditsiooni kartulikasvatuses. Selle tarbeks sai loodud uus bränd – <strong>Simuna Kartul</strong>. Nende töö põhineb aususel ja järjepidevusel, et iga kartul jõuaks tarbijani värske, tervislik ja ehtsast Eesti mullast tulnuna.',
+            '<strong>Simuna Kartul</strong> sündis lihtsast soovist — tuua otse põllult lauale puhas ja ehe saak. Meie kartul saab jõudu Eesti viljakast pinnasest ja ilmastikust, mis annavad igale saagile oma erilise maitse ja kvaliteedi.',
+            'Valides Simuna Kartuli, toetad Eesti põllumehi ja kohalikku elu. Meie töö aluseks on <strong>järjepidev töö</strong>, <strong>aastate pikkune kogemus</strong> ja <strong>hoolikas kasvatamine</strong>.',
+            'Meie missioon on jagada ehtsat Eesti kartuli maitset nii kodudes kui ka kaugemal, hoides sidet põllumehe ja tarbija vahel tugevana ning elusana.'
+          ],
+          formTitle: 'Päringu vorm',
+          labels: { name:'Nimi', email:'E-post', phone:'Telefon', qty:'Kogus (1 võrk on 30kg)', address:'Tarne aadress', msg:'Sõnum / päringu sisu', submit:'Saada päring' },
+          formNote: 'Vormi esitamisel nõustud, et võtame sinuga ühendust päringu täpsustamiseks.',
+          locTitle: 'Kuidas meid leida',
+          mapBtn: 'Vaata Google Mapsis',
+          contactTitle: 'Kontakt',
+          socialsTitle: 'Jälgi meie tegevusi'
+        },
+        ru: {
+          menu: 'Меню',
+          nav: { home:'Главная', about:'О нас', order:'Заявка', location:'Как нас найти', contact:'Контакты', follow:'Следите' },
+          heroLead: 'Выращено с гордостью на плодородной эстонской земле. Оставьте заявку, узнайте цену и поддержите местное сельское хозяйство.',
+          heroCta: 'Отправить заявку',
+          aboutTitle: 'О нас',
+          about: [
+            '<strong>Каспар и Густав</strong> отвечают за качество продукции, продолжая многолетние традиции картофелеводства. Для этого создан новый бренд — <strong>Simuna Kartul</strong>. Их работа основана на честности и последовательности, чтобы каждый картофель доходил до потребителя свежим и полезным, выращенным в эстонской земле.',
+            '<strong>Simuna Kartul</strong> родился из простого желания — приносить на стол чистый и настоящий урожай прямо с поля. Наш картофель набирает силу из эстонской почвы и климата, что придаёт каждому урожаю особый вкус и качество.',
+            'Выбирая Simuna Kartul, вы поддерживаете эстонских фермеров и местную жизнь. Основа нашей работы — <strong>упорный труд</strong>, <strong>многолетний опыт</strong> и <strong>бережное выращивание</strong>.',
+            'Наша миссия — делиться истинным вкусом эстонского картофеля в домах и за их пределами, сохраняя прочную связь между фермером и потребителем.'
+          ],
+          formTitle: 'Форма заявки',
+          labels: { name:'Имя', email:'E-mail', phone:'Телефон', qty:'Количество (1 мешок = 30 кг)', address:'Адрес доставки', msg:'Сообщение / детали запроса', submit:'Отправить' },
+          formNote: 'Отправляя форму, вы соглашаетесь, что мы свяжемся с вами для уточнения заявки.',
+          locTitle: 'Как нас найти',
+          mapBtn: 'Открыть в Google Картах',
+          contactTitle: 'Контакты',
+          socialsTitle: 'Подпишитесь на нас'
+        }
+      };
+
+      catch(e){
+  // Update text content
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var key = el.getAttribute('data-i18n').split('.').reduce(function(o,i){return o?o[i]:null}, translations[lang]);
+    if(key) el.textContent = key;
+  });
+  // Update alt attributes
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+    var key = el.getAttribute('data-i18n-alt').split('.').reduce(function(o,i){return o?o[i]:null}, translations[lang]);
+    if(key) el.alt = key;
+  });
+}
+  });
+};
+        document.querySelectorAll('nav a[href^=\"#\"]').forEach(a => {
+          const key = a.getAttribute('href');
+          if (navMap[key]) a.textContent = navMap[key];
+        });
+        const menuBtn = document.getElementById('menuBtn');
+        if (menuBtn) {
+          menuBtn.innerHTML = '☰ ' + t[lang].menu;
+          menuBtn.setAttribute('aria-label', lang==='ru' ? 'Открыть меню' : 'Ava menüü');
+        }
+
+        // Hero lead + CTA
+        const hero = document.querySelector('#home');
+        if (hero) {
+          const ps = hero.querySelectorAll('p');
+          if (ps[0]) ps[0].textContent = t[lang].heroLead;
+          const cta = hero.querySelector('.btn-primary');
+          if (cta) cta.textContent = t[lang].heroCta;
+        }
+
+        // About
+        const aboutSec = document.querySelector('#meist');
+        if (aboutSec) {
+          const h2 = aboutSec.querySelector('h2'); if (h2) h2.textContent = t[lang].aboutTitle;
+          const paras = aboutSec.querySelectorAll('.card p');
+          t[lang].about.forEach((html, i) => { if (paras[i]) paras[i].innerHTML = html; });
+        }
+
+        // Form
+        const formSec = document.querySelector('#paring');
+        if (formSec) {
+          const h2 = formSec.querySelector('h2'); if (h2) h2.textContent = t[lang].formTitle;
+          const lbl = t[lang].labels;
+          const map = { name:'name', email:'email', phone:'phone', qty:'quantity', address:'address', msg:'message' };
+          Object.entries(map).forEach(([k,id]) => {
+            const lab = formSec.querySelector(`label[for=\"${id}\"]`); if (lab) lab.textContent = lbl[k];
+          });
+          const submit = formSec.querySelector('button[type=\"submit\"]'); if (submit) submit.textContent = lbl.submit;
+          const note = formSec.querySelector('section#paring + p, #paring p[style]'); // fallback note
+          const ps = formSec.querySelectorAll('p');
+          if (ps.length) ps[ps.length-1].textContent = t[lang].formNote;
+        }
+
+        // Location
+        const loc = document.querySelector('#asukoht');
+        if (loc) {
+          const h2 = loc.querySelector('h2'); if (h2) h2.textContent = t[lang].locTitle;
+          const btn = loc.querySelector('.btn-primary'); if (btn) btn.textContent = t[lang].mapBtn;
+        }
+
+        // Contact
+        const contact = document.querySelector('#kontakt');
+        if (contact) {
+          const h2 = contact.querySelector('h2'); if (h2) h2.textContent = t[lang].contactTitle;
+        }
+
+        // Socials
+        const socials = document.querySelector('#socials');
+        if (socials) {
+          const h2 = socials.querySelector('h2'); if (h2) h2.textContent = t[lang].socialsTitle;
+        }
+
+        
+
+        
+// Always show flags after numbers
+document.querySelectorAll('.gustav-flags').forEach(el => {
+  el.innerHTML = '<img src="https://flagcdn.com/w20/ee.png" class="flag-icon" alt="EE"> <img src="https://flagcdn.com/w20/ru.png" class="flag-icon" alt="RU">';
+});
+document.querySelectorAll('.kaspar-flags').forEach(el => {
+  el.innerHTML = '<img src="https://flagcdn.com/w20/ee.png" class="flag-icon" alt="EE"> <img src="https://flagcdn.com/w20/gb.png" class="flag-icon" alt="UK">';
+});
+
+        // Active state + persist + lang attribute
+        document.documentElement.setAttribute('lang', lang);
+        localStorage.setItem('simuna_lang', lang);
+        document.querySelectorAll('.lang-switch button').forEach(b => {
+          b.classList.toggle('active', b.dataset.lang === lang);
+        });
+      }
+
+      // wire up
+      const saved = localStorage.getItem('simuna_lang');
+      const init = saved || ((navigator.language||'').toLowerCase().startsWith('ru') ? 'ru':'et');
+      applyLang(init);
+      document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+      });
+    })();
+  </script>
+
+<script>
+// Hamburger: open/close
+(function(){
+  const menuBtn = document.getElementById('menuBtn');
+  if(menuBtn){
+    menuBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      const open = document.body.classList.toggle('nav-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Close after clicking a nav link
+    document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+      a.addEventListener('click', () => {
+        document.body.classList.remove('nav-open');
+        menuBtn.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+})();</script>
+
+<script>
+
+
+
+);
+  const menuBtn=document.getElementById('menuBtn');
+  if(menuBtn) menuBtn.innerHTML='☰ '+t.menu;
+
+  // Hero
+  const hero=document.querySelector('#home');
+  if(hero){
+    const ps=hero.querySelectorAll('p'); if(ps[0]) ps[0].textContent=t.heroLead;
+    const cta=hero.querySelector('.btn-primary'); if(cta) cta.textContent=t.heroCta;
+  }
+
+  // Meist
+  const about=document.querySelector('#meist');
+  if(about){
+    const h2=about.querySelector('h2'); if(h2) h2.textContent=t.aboutTitle;
+    const paras=about.querySelectorAll('.card p');
+    t.about.forEach((html,i)=>{ if(paras[i]) paras[i].innerHTML=html; });
+  }
+
+  // Vorm
+  const formSec=document.querySelector('#paring');
+  if(formSec){
+    formSec.querySelector('h2').textContent=t.formTitle;
+    const lbl=t.labels;
+    const map={ name:'name', email:'email', phone:'phone', qty:'quantity', address:'address', msg:'message' };
+    Object.entries(map).forEach(([k,id])=>{
+      const lab=formSec.querySelector(`label[for="${id}"]`);
+      if(lab) lab.textContent=lbl[k];
+    });
+    const submit=formSec.querySelector('button[type="submit"]'); if(submit) submit.textContent=lbl.submit;
+    const ps=formSec.querySelectorAll('p'); if(ps.length) ps[ps.length-1].textContent=t.formNote;
+  }
+
+  // Asukoht
+  const loc=document.querySelector('#asukoht');
+  if(loc){
+    const h2=loc.querySelector('h2'); if(h2) h2.textContent=t.locTitle;
+    const btn=loc.querySelector('.btn-primary'); if(btn) btn.textContent=t.mapBtn;
+  }
+
+  // Kontakt ja sotsiaal
+  const contact=document.querySelector('#kontakt'); if(contact){ const h2=contact.querySelector('h2'); if(h2) h2.textContent=t.contactTitle; }
+  const socials=document.querySelector('#socials'); if(socials){ const h2=socials.querySelector('h2'); if(h2) h2.textContent=t.socialsTitle; }
+
+  // Sordid
+  const varSec=document.querySelector('#sordid');
+  if(varSec){
+    const h2=varSec.querySelector('h2'); if(h2) h2.textContent=t.varieties.title;
+    const cards=varSec.querySelectorAll('.variety-card');
+    const keys=['redlady','lea','lilly','dior','gala','soraya','laura','colomba','melody'];
+    keys.forEach((k,i)=>{
+      const card=cards[i];
+      if(card){
+        const h3=card.querySelector('h3'); if(h3) h3.textContent=t.varieties[k].name;
+        const p=card.querySelector('p'); if(p) p.textContent=t.varieties[k].desc;
+      }
+    });
+  }
+
+  // Salvesta ja aktiveeri
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang===lang);
+  });
+}
+);
+  const menuBtn=document.getElementById('menuBtn');
+  if(menuBtn) menuBtn.innerHTML='☰ '+t.menu;
+
+  // Hero
+  const hero=document.querySelector('#home');
+  if(hero){
+    const ps=hero.querySelectorAll('p'); if(ps[0]) ps[0].textContent=t.heroLead;
+    const cta=hero.querySelector('.btn-primary'); if(cta) cta.textContent=t.heroCta;
+  }
+
+  // Meist
+  const about=document.querySelector('#meist');
+  if(about){
+    const h2=about.querySelector('h2'); if(h2) h2.textContent=t.aboutTitle;
+  }
+
+  // Vorm
+  const formSec=document.querySelector('#paring');
+  if(formSec){
+    formSec.querySelector('h2').textContent=t.formTitle;
+    const lbl=t.labels;
+    const map={ name:'name', email:'email', phone:'phone', qty:'quantity', address:'address', msg:'message' };
+    Object.entries(map).forEach(([k,id])=>{
+      const lab=formSec.querySelector(`label[for="${id}"]`);
+      if(lab) lab.textContent=lbl[k];
+    });
+    const submit=formSec.querySelector('button[type="submit"]'); if(submit) submit.textContent=lbl.submit;
+    const ps=formSec.querySelectorAll('p'); if(ps.length) ps[ps.length-1].textContent=t.formNote;
+  }
+
+  // Asukoht
+  const loc=document.querySelector('#asukoht');
+  if(loc){
+    const h2=loc.querySelector('h2'); if(h2) h2.textContent=t.locTitle;
+    const btn=loc.querySelector('.btn-primary'); if(btn) btn.textContent=t.mapBtn;
+  }
+
+  // Kontakt ja sotsiaal
+  const contact=document.querySelector('#kontakt'); if(contact){ const h2=contact.querySelector('h2'); if(h2) h2.textContent=t.contactTitle; }
+  const socials=document.querySelector('#socials'); if(socials){ const h2=socials.querySelector('h2'); if(h2) h2.textContent=t.socialsTitle; }
+
+  // Sordid
+  const varieties=document.querySelector('#sordid h2'); if(varieties){ varieties.textContent=t.varieties.title; }
+
+  // Salvesta ja aktiveeri
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang===lang);
+  });
+}
+
+// Sidumine
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.addEventListener('click', ()=>applyLang(btn.dataset.lang));
+});
+
+// Algkeel
+applyLang(localStorage.getItem('lang') || 'et');
+</script>
+
+<script>
+const translations = {
+  et: {
+    menu: 'Menüü',
+    nav: { home:'Avaleht', about:'Meist', order:'Päring', location:'Asukoht', contact:'Kontakt', follow:'Jälgi', varieties:'Sordid' },
+    heroLead: 'Kasvatatud uhkusega Eesti viljakal pinnasel...',
+    heroCta: 'Saada päring',
+    aboutTitle: 'Meist',
+    about: [
+      '<strong>Kaspar ja Gustav</strong> vastutavad kvaliteetse toodangu eest, kasvatades kartuleid hoolikalt ja vastutustundlikult.',
+      '<strong>Simuna Kartul</strong> sündis lihtsast soovist pakkuda värsket ja kohalikku kartulit otse tarbijale.',
+      'Valides Simuna Kartuli, toetad Eesti põllumehi ja kohalikku kogukonda.',
+      'Meie missioon on jagada ehtsat Eesti kartuli maitset ja hoida au sees põllumajanduse traditsioone.'
+    ],
+    formTitle: 'Päringu vorm',
+    labels: { name:'Nimi', email:'E-post', phone:'Telefon', qty:'Kogus (1 võrk on 30kg)', address:'Tarne aadress', msg:'Sõnum', submit:'Saada päring' },
+    formNote: 'Vormi esitamisel nõustud, et võtame sinuga ühendust päringu täpsustamiseks.',
+    locTitle: 'Kuidas meid leida',
+    mapBtn: 'Vaata Google Mapsis',
+    contactTitle: 'Kontakt',
+    socialsTitle: 'Jälgi meie tegevusi',
+    varieties: {
+      title: 'Meie sordid',
+      redlady: { name: 'Red Lady', desc: 'Varajane sort. Punane koor, kollane viljaliha. Vähejahune, hoiab keetes kuju. Sobib keetmiseks ja praadimiseks.' },
+      lea: { name: 'Lea', desc: 'Väga varajane sort. Kollane koor ja viljaliha. Vähejahune, sobib värskelt tarbimiseks ja suviseks kasutamiseks. Säilivus lühike.' },
+      lilly: { name: 'Lilly', desc: 'Keskvarajane sort. Kollane koor, sügavalt kollane viljaliha. Jahusem, keetes kuiv ja maitsekas. Sobib püreeks, ahju ja klassikalisteks toitudeks.' },
+      dior: { name: 'Dior', desc: 'Varajane sort. Kollane koor ja viljaliha. Vähejahune, mugulad ühtlased. Sobib keetmiseks ja salatitesse, säilib hästi.' },
+      gala: { name: 'Gala', desc: 'Keskvarajane sort. Kollane koor ja viljaliha. Vähejahune, universaalne kasutusala: keetmine, praadimine, salatid. Säilib korralikult.' },
+      soraya: { name: 'Soraya', desc: 'Keskvarajane sort. Punane koor, kollane viljaliha. Vähejahune, sobib nii värskelt tarvitamiseks kui säilitamiseks.' },
+      laura: { name: 'Laura', desc: 'Keskvarajane sort. Punane koor, kuldkollane viljaliha. Vähejahune, hoiab kuju. Sobib eriti hästi ahju, friikateks ja salatitesse.' },
+      colomba: { name: 'Colomba', desc: 'Varajane sort. Kollane koor ja viljaliha. Vähejahune, ühtlased mugulad. Sobib keetmiseks ja värske kartulina, säilivus pigem lühike.' },
+      melody: { name: 'Melody', desc: 'Hiline sort. Kollane koor ja viljaliha. Keskmise jahususega, hea maitsega. Väga sobiv säilitamiseks, universaalne kasutuses.' }
+    }
+  },
+  ru: {
+    menu: 'Меню',
+    nav: { home:'Главная', about:'О нас', order:'Заявка', location:'Как нас найти', contact:'Контакты', follow:'Следите', varieties:'Сорта' },
+    heroLead: 'Выращено с гордостью на плодородной эстонской земле...',
+    heroCta: 'Отправить заявку',
+    aboutTitle: 'О нас',
+    about: [
+      '<strong>Каспар и Густав</strong> отвечают за качество продукции, выращивая картофель с заботой и ответственностью.',
+      '<strong>Simuna Kartul</strong> родился из простого желания предложить свежий и местный картофель напрямую потребителю.',
+      'Выбирая Simuna Kartul, вы поддерживаете эстонских фермеров и местное сообщество.',
+      'Наша миссия — делиться подлинным вкусом эстонского картофеля и сохранять сельскохозяйственные традиции.'
+    ],
+    formTitle: 'Форма заявки',
+    labels: { name:'Имя', email:'E-mail', phone:'Телефон', qty:'Количество (1 мешок = 30 кг)', address:'Адрес доставки', msg:'Сообщение', submit:'Отправить' },
+    formNote: 'Отправляя форму, вы соглашаетесь, что мы свяжемся с вами для уточнения заявки.',
+    locTitle: 'Как нас найти',
+    mapBtn: 'Открыть в Google Картах',
+    contactTitle: 'Контакты',
+    socialsTitle: 'Подпишитесь на нас',
+    varieties: {
+      title: 'Наши сорта',
+      redlady: { name: 'Red Lady', desc: 'Ранний сорт. Красная кожура, жёлтая мякоть. Слаборазваристый, держит форму при варке. Подходит для варки и жарки.' },
+      lea: { name: 'Lea', desc: 'Очень ранний сорт. Жёлтая кожура и мякоть. Слаборазваристый, подходит для свежего потребления и летнего использования. Срок хранения короткий.' },
+      lilly: { name: 'Lilly', desc: 'Среднеранний сорт. Жёлтая кожура, ярко-жёлтая мякоть. Более разваристый, при варке сухой и вкусный. Подходит для пюре, запекания и классических блюд.' },
+      dior: { name: 'Dior', desc: 'Ранний сорт. Жёлтая кожура и мякоть. Слаборазваристый, клубни ровные. Подходит для варки и салатов, хорошо хранится.' },
+      gala: { name: 'Gala', desc: 'Среднеранний сорт. Жёлтая кожура и мякоть. Слаборазваристый, универсального назначения: варка, жарка, салаты. Хранится хорошо.' },
+      soraya: { name: 'Soraya', desc: 'Среднеранний сорт. Красная кожура, жёлтая мякоть. Слаборазваристый, подходит как для свежего потребления, так и для хранения.' },
+      laura: { name: 'Laura', desc: 'Среднеранний сорт. Красная кожура, золотисто-жёлтая мякоть. Слаборазваристый, держит форму. Отлично подходит для запекания, фри и салатов.' },
+      colomba: { name: 'Colomba', desc: 'Ранний сорт. Жёлтая кожура и мякоть. Слаборазваристый, клубни ровные. Подходит для варки и как молодой картофель, срок хранения короткий.' },
+      melody: { name: 'Melody', desc: 'Поздний сорт. Жёлтая кожура и мякоть. Среднеразваристый, вкусный. Отлично подходит для хранения, универсального назначения.' }
+    }
+  }
+};
+
+function applyLang(lang){
+  const t = translations[lang];
+
+  // Menüüd
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+    const id=a.getAttribute('href').substring(1);
+    if(t.nav[id]) a.textContent=t.nav[id];
+  });
+  const menuBtn=document.getElementById('menuBtn');
+  if(menuBtn) menuBtn.innerHTML='☰ '+t.menu;
+
+  // Hero
+  const hero=document.querySelector('#home');
+  if(hero){
+    const ps=hero.querySelectorAll('p'); if(ps[0]) ps[0].textContent=t.heroLead;
+    const cta=hero.querySelector('.btn-primary'); if(cta) cta.textContent=t.heroCta;
+  }
+
+  // Meist
+  const about=document.querySelector('#meist');
+  if(about){
+    const h2=about.querySelector('h2'); if(h2) h2.textContent=t.aboutTitle;
+    const paras=about.querySelectorAll('.card p');
+    t.about.forEach((html,i)=>{ if(paras[i]) paras[i].innerHTML=html; });
+  }
+
+  // Vorm
+  const formSec=document.querySelector('#paring');
+  if(formSec){
+    formSec.querySelector('h2').textContent=t.formTitle;
+    const lbl=t.labels;
+    const map={ name:'name', email:'email', phone:'phone', qty:'quantity', address:'address', msg:'message' };
+    Object.entries(map).forEach(([k,id])=>{
+      const lab=formSec.querySelector(`label[for="${id}"]`);
+      if(lab) lab.textContent=lbl[k];
+    });
+    const submit=formSec.querySelector('button[type="submit"]'); if(submit) submit.textContent=lbl.submit;
+    const ps=formSec.querySelectorAll('p'); if(ps.length) ps[ps.length-1].textContent=t.formNote;
+  }
+
+  // Asukoht
+  const loc=document.querySelector('#asukoht');
+  if(loc){
+    const h2=loc.querySelector('h2'); if(h2) h2.textContent=t.locTitle;
+    const btn=loc.querySelector('.btn-primary'); if(btn) btn.textContent=t.mapBtn;
+  }
+
+  // Kontakt ja sotsiaal
+  const contact=document.querySelector('#kontakt'); if(contact){ const h2=contact.querySelector('h2'); if(h2) h2.textContent=t.contactTitle; }
+  const socials=document.querySelector('#socials'); if(socials){ const h2=socials.querySelector('h2'); if(h2) h2.textContent=t.socialsTitle; }
+
+  // Sordid
+  const varSec=document.querySelector('#sordid');
+  if(varSec){
+    const h2=varSec.querySelector('h2'); if(h2) h2.textContent=t.varieties.title;
+    const cards=varSec.querySelectorAll('.variety-card');
+    const keys=['redlady','lea','lilly','dior','gala','soraya','laura','colomba','melody'];
+    keys.forEach((k,i)=>{
+      const card=cards[i];
+      if(card){
+        const h3=card.querySelector('h3'); if(h3) h3.textContent=t.varieties[k].name;
+        const p=card.querySelector('p'); if(p) p.textContent=t.varieties[k].desc;
+      }
+    });
+  }
+
+  // Salvesta ja aktiveeri
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('.lang-switch button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.lang===lang);
+  });
+}
+
+// Nuppude sidumine ja algkeel
+document.querySelectorAll('.lang-switch button').forEach(btn=>{
+  btn.addEventListener('click', ()=>applyLang(btn.dataset.lang));
+});
+applyLang(localStorage.getItem('lang') || 'et');
+</script>
+</body>
+</html>
